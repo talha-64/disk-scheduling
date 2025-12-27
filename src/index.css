@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.no-print {
+  display: block;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+body {
+  background-color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 6px;
+}
+
+.label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Default (Screen View) */
+.calculation-container {
+  max-height: 14rem; /* same as h-56 */
+  overflow-y: auto;
+}
+
+/* PDF Export Mode */
+.pdf-mode .calculation-container {
+  max-height: none;
+  overflow: visible;
+}
+
+/* Hide interactive elements during PDF export */
+.pdf-mode .no-print {
+  display: none !important;
+}
